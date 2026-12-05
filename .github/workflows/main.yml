@@ -21,12 +21,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: Install Node.js
-        uses: actions/setup-node@v6
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
         with:
-          node-version: 22.x
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
+          runtime: node@22
+          install: false
       - run: pnpm install --frozen-lockfile
       - run: xvfb-run -a pnpm test
         if: runner.os == 'Linux'
